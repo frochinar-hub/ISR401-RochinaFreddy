@@ -1,0 +1,24 @@
+\section{Comparación de los tres procedimientos}
+\label{sec:comparacion}
+
+\subsection{MoSCoW y votación ponderada}
+\label{subsec:comparacion-moscow-votacion}
+
+MoSCoW produce categorías y la votación produce puntajes, por lo que ambas se comparan mediante rangos. En MoSCoW, los requisitos de una misma categoría se consideran empatados y reciben el rango medio de las posiciones que ocupan. Con la clasificación de la Tabla~\ref{tab:moscow}, el grupo Must ocupa las posiciones 1 a 8 (rango 4,5), el grupo Should las posiciones 9 a 17 (rango 13) y el grupo Could las posiciones 18 a 20 (rango 19). Ningún requisito está clasificado como Won't.
+
+La votación se ordena por puntaje total descendente, también con rangos medios en caso de empate. La correlación de rangos de Spearman entre ambos órdenes se calcula como la correlación de Pearson entre los rangos de los veinte requisitos:
+\begin{equation}
+\rho=\frac{\sum_{i=1}^{20}(a_i-\bar{a})(b_i-\bar{b})}{\sqrt{\sum_{i=1}^{20}(a_i-\bar{a})^2}\sqrt{\sum_{i=1}^{20}(b_i-\bar{b})^2}},
+\label{eq:spearman}
+\end{equation}
+donde $a_i$ es el rango de MoSCoW y $b_i$ el rango de votación del requisito $i$. Se usa esta forma, y no la fórmula simplificada con diferencias de rangos, porque ambos órdenes contienen empates. El valor de $\rho$ varía entre $-1$ y $1$; un valor positivo indica que los requisitos mejor clasificados en MoSCoW tienden a recibir más puntos en la votación. La correlación describe la asociación entre los dos órdenes y no implica causalidad ni equivalencia entre las técnicas. El cálculo se reproduce con \path{scripts/calculos.py}.
+
+\subsection{Coincidencias y discrepancias}
+\label{subsec:comparacion-discrepancias}
+
+Se consideran coincidencias los requisitos Must que ocupan posiciones altas en la votación y los requisitos Could cuyas posiciones son bajas. Se consideran discrepancias los requisitos Must con puntajes bajos y los requisitos Should o Could con puntajes altos. Cada discrepancia se explica con las dependencias entre requisitos, su esfuerzo estimado y la diferencia entre los criterios de cada técnica: MoSCoW expresa la contribución al funcionamiento mínimo, mientras que la votación expresa la importancia percibida por los votantes.
+
+\subsection{Kano frente a las otras técnicas}
+\label{subsec:comparacion-kano}
+
+Kano clasifica ocho características y no produce un orden de los veinte requisitos. Por esa razón, la comparación se limita a las ocho correspondencias de la Tabla~\ref{tab:kano-caracteristicas} y no atribuye una categoría de Kano a los doce requisitos que no fueron evaluados. Cada categoría de Kano se contrasta con la categoría MoSCoW y con la posición en la votación del requisito correspondiente. Las diferencias entre técnicas no se interpretan como contradicciones, porque cada una pregunta por un aspecto distinto: la reacción ante la presencia o ausencia de una función, el aporte al alcance mínimo o la importancia relativa asignada.
