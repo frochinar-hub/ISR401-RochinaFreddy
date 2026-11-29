@@ -1,0 +1,69 @@
+\documentclass[onecolumn,10pt,a4paper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\AtBeginDocument{\spanishplainpercent}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+
+\title{TA-TAR-02: Trabajo individual de priorización de requisitos\\
+con MoSCoW, Kano y votación ponderada\\
+Trámites y permisos de un GAD parroquial}
+\author{\IEEEauthorblockN{Rochina Rochina Freddy David}
+\IEEEauthorblockA{Facultad de Ciencias de la Computación, Carrera de Ingeniería de Software\\
+Universidad Técnica Estatal de Quevedo\\
+Ingeniería de Requerimientos (ISR-401), paralelo B}}
+
+\begin{document}
+\maketitle
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.59\textwidth}@{}}
+\toprule
+\textbf{Dato informativo} & \textbf{Descripción}\\
+\midrule
+Actividad & TA-TAR-02, trabajo individual: priorización de requisitos con MoSCoW, Kano y votación ponderada\\
+Modalidad & Individual\\
+Asignatura y paralelo & Ingeniería de Requerimientos (ISR-401), cuarto nivel, paralelo B\\
+Docente & Gleiston Cicerón Guerrero Ulloa, PhD\\
+Unidad & Unidad 2: Elicitación y análisis de requisitos\\
+Período & SPA 2026--2027\\
+Dominio (sorteo) & N.º 4, GAD parroquial: trámites y permisos (GAD parroquial de Echeandia, provincia de Bolívar)\\
+Requisito previo & GA-SIM-01\\
+Cierre & Sábado 28 de noviembre de 2026, 23:59\\
+Entregables & Informe en \LaTeX{}, datos en CSV con sus cálculos y manifiesto de participantes sin datos personales (carpeta \path{TA-IND-02/})\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.8em}
+
+\begin{abstract}
+Se especificaron veinte requisitos (doce funcionales y ocho de calidad con métrica y umbral) para el sistema de trámites y permisos del GAD parroquial de Echeandia, provincia de Bolívar, y se clasificaron con MoSCoW: ocho Must, nueve Should y tres Could. El esfuerzo del grupo Must es de 36 puntos sobre 78 (46,15\,\%), por debajo del límite del 60\,\%. Se diseñó un cuestionario Kano de ocho características con dieciséis preguntas y se realizó una verificación cruzada de 19 comprobaciones entre requisitos, MoSCoW y Kano, todas cumplidas. La votación ponderada de cien puntos, la comparación con rangos medios, el coeficiente de Spearman y la regla de corte para la primera versión quedan definidos como procedimiento reproducible y se completan con las respuestas de los participantes.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Ingeniería de requisitos, MoSCoW, Kano, votación ponderada, Spearman, GAD parroquial.
+\end{IEEEkeywords}
+
+\noindent\textbf{Propósito:} comprobar que la prioridad de un requisito es una decisión respaldada por las partes interesadas y no una opinión del analista, aplicando MoSCoW, Kano y votación ponderada a los requisitos de trámites y permisos de un GAD parroquial.
+
+\IfFileExists{secciones/00_fundamento.tex}{\input{secciones/00_fundamento.tex}}{}
+\IfFileExists{secciones/01_requisitos.tex}{\input{secciones/01_requisitos.tex}}{}
+\IfFileExists{secciones/02_moscow.tex}{\input{secciones/02_moscow.tex}}{}
+\IfFileExists{secciones/03_kano.tex}{\input{secciones/03_kano.tex}}{}
+\IfFileExists{secciones/04_verificacion.tex}{\input{secciones/04_verificacion.tex}}{}
+\IfFileExists{secciones/05_votacion.tex}{\input{secciones/05_votacion.tex}}{}
+\IfFileExists{secciones/06_comparacion_decision.tex}{\input{secciones/06_comparacion_decision.tex}}{}
+\IfFileExists{secciones/07_uso_ia.tex}{\input{secciones/07_uso_ia.tex}}{}
+\IfFileExists{secciones/08_consentimiento.tex}{\input{secciones/08_consentimiento.tex}}{}
+
+\nocite{pohl2025,wiegers2013,ireb2026,iso29148,lopdp2021,acm2018}
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+\end{document}
