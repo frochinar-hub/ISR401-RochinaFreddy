@@ -1,0 +1,21 @@
+requisito_id,decision,orden_final,justificacion
+RF-04,Incluir en la primera versión,1,Must y primero en votos; sin registrar solicitudes no hay trámite. Kano Indiferente: se mantiene por ser función central
+RF-08,Incluir en la primera versión,2,Must y segundo en votos; sin resolución el trámite no se cierra. Kano de desempeño
+RF-05,Incluir en la primera versión,3,"Should, pero tercero en votos: evita solicitudes incompletas y revisión manual. Se adelanta por respaldo de las partes interesadas"
+RF-01,Incluir en la primera versión,4,Must; identifica al solicitante y es base de RF-04. Cuarto en votos
+RF-10,Incluir en la primera versión,5,"Should, pero quinto en votos y Kano de desempeño; reduce consultas presenciales. Se adelanta a la primera versión"
+RF-02,Incluir en la primera versión,6,Must; protege revisión y resolución. Votación media (rango 9) pero condiciona la seguridad del sistema
+RNF-03,Incluir en la primera versión,7,Must; protege datos personales. Kano de entusiasmo (3 de 5 participantes)
+RF-06,Incluir en la primera versión,8,Must; el código de la constancia habilita el seguimiento (RF-10). Kano de desempeño
+RF-11,Incluir en la primera versión,9,Must; entrega el resultado esperado por el ciudadano. Kano de desempeño aunque con pocos votos
+RF-03,Incluir en la primera versión,10,"Must; informa trámites y documentos antes de solicitar. Kano de desempeño; votación baja (rango 14,5)"
+RF-07,Aplazar a la segunda versión,11,Should con votación media-alta (18); la asignación puede acordarse fuera del sistema al inicio
+RF-09,Aplazar a la segunda versión,12,Should; las observaciones pueden comunicarse por otro medio sin detener el flujo básico
+RNF-01,Aplazar a la segunda versión,13,Should con pocos votos (11); el mínimo funciona con tiempos menos estrictos
+RNF-04,Aplazar a la segunda versión,14,Should; Kano de entusiasmo pero solo 9 puntos. Se aplaza hasta confirmar la experiencia digital de los usuarios
+RNF-05,Aplazar a la segunda versión,15,Should; Kano Indiferente y 9 puntos; su alcance debe confirmarse con P01
+RNF-06,Aplazar a la segunda versión,16,Should con 8 puntos; no condiciona el uso inicial. Prever para versión posterior
+RNF-08,Aplazar a la segunda versión,17,"Should con 5 puntos, el más bajo; complemento de RF-08 y RF-09"
+RF-12,Dejar fuera de la primera versión,18,Could; apoya la supervisión pero no condiciona la atención. Tiene 18 puntos: reconsiderar primero en la versión siguiente
+RNF-02,Dejar fuera de la primera versión,19,Could; depende de la infraestructura y puede abordarse después
+RNF-07,Dejar fuera de la primera versión,20,Could y 6 puntos; la recuperación puede planificarse en una etapa posterior
