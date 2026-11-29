@@ -1,0 +1,52 @@
+\section{Dominio y requisitos}
+\label{sec:dominio-requisitos}
+
+\subsection{Descripción del dominio}
+El caso de práctica es un gobierno autónomo descentralizado (GAD) parroquial rural, en particular el GAD parroquial de Echeandia, provincia de Bolívar. El dominio asignado es la gestión de trámites y permisos: recepción de solicitudes de la ciudadanía, revisión por el personal del GAD, resolución, seguimiento y entrega del documento resultante. La lista concreta de trámites que atiende el GAD y los documentos que exige cada uno no se ha confirmado en su totalidad, por lo que los requisitos se redactan sobre un catálogo de trámites configurable y no sobre trámites fijos.
+
+\subsection{Partes interesadas}
+Se consideran cuatro grupos: el ciudadano solicitante, el personal de secretaría o ventanilla que recibe y revisa solicitudes, los vocales y la presidencia que resuelven y supervisan, y quien administra el sistema. Una persona del GAD participó como informante inicial (P01); sus aportes se recogen en las secciones de metodología y datos.
+
+\subsection{Criterios de redacción y alcance de los valores}
+Cada requisito se formula como una obligación individual con el verbo \emph{deberá} y un criterio de verificación propio. En los requisitos de calidad se indican métrica, umbral y condición de medición. Los valores numéricos de los requisitos RNF-01 a RNF-08 son umbrales propuestos para el análisis y no mediciones realizadas en el GAD; deberán confirmarse con el personal del GAD antes de utilizarse como criterio de aceptación.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.08\linewidth}p{0.56\linewidth}p{0.27\linewidth}@{}}
+\caption{Requisitos del sistema de trámites y permisos del GAD parroquial}\label{tab:requisitos}\\
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Verificación} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Continuación de la Tabla~\ref{tab:requisitos}}}\\
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Verificación} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{RF-01} & El sistema deberá registrar a un solicitante con su número de cédula como identificador único y un medio de contacto, antes de aceptar su primera solicitud, y rechazar el registro cuando la cédula ya exista. & Prueba con cédula nueva y con cédula duplicada. \\
+\textbf{RF-02} & El sistema deberá autenticar al personal del GAD con credenciales individuales y habilitar solo las funciones del rol asignado (secretaría, vocal o presidencia). & Prueba de ingreso válido e inválido por cada rol. \\
+\textbf{RF-03} & El sistema deberá mostrar el catálogo de trámites vigentes del GAD, con sus requisitos documentales y el cargo responsable de cada uno, a cualquier persona que lo consulte. & Inspección del catálogo cargado contra la lista confirmada por el GAD. \\
+\textbf{RF-04} & El sistema deberá registrar una solicitud de un trámite del catálogo con la fecha y la hora de recepción y asignarle un código único. & Prueba de registro de 10 solicitudes con códigos distintos. \\
+\textbf{RF-05} & El sistema deberá impedir el envío de una solicitud cuando falte un documento obligatorio de su trámite e indicar cuáles faltan. & Prueba con solicitud completa y con un documento faltante. \\
+\textbf{RF-06} & El sistema deberá emitir al solicitante una constancia con el código de seguimiento, el trámite y la fecha de recepción en el momento en que la solicitud quede registrada. & Prueba de constancia con los tres campos presentes. \\
+\textbf{RF-07} & El sistema deberá asignar cada solicitud registrada a un funcionario responsable de su revisión. & Prueba de asignación y de visibilidad solo para el responsable. \\
+\textbf{RF-08} & El sistema deberá registrar la resolución de una solicitud (aprobada, negada u observada) con su fecha y el funcionario que la emite. & Prueba de los tres estados con fecha y responsable. \\
+\textbf{RF-09} & El sistema deberá registrar cada observación hecha a una solicitud con su motivo, fecha y autor, sin eliminar las observaciones anteriores. & Prueba de dos observaciones sucesivas conservadas. \\
+\textbf{RF-10} & El sistema deberá mostrar el estado actual de una solicitud a quien ingrese su código de seguimiento. & Prueba con código válido e inválido. \\
+\textbf{RF-11} & El sistema deberá generar el certificado o permiso en PDF, con un código verificable, cuando la resolución de la solicitud sea aprobada. & Prueba de PDF generado solo para solicitudes aprobadas. \\
+\textbf{RF-12} & El sistema deberá generar un reporte de solicitudes por tipo de trámite y estado para un período que elija la autoridad del GAD. & Prueba de totales contra un conjunto de datos conocido. \\
+\textbf{RNF-01} & El sistema deberá responder la consulta de estado de una solicitud en un máximo de 3 segundos en al menos el 95 \% de los intentos, con 50 usuarios simultáneos y 5000 solicitudes registradas. & Prueba de carga; percentil 95 menor o igual a 3 s. \\
+\textbf{RNF-02} & El sistema deberá estar disponible al menos el 99 \% del tiempo de atención (lunes a viernes, de 08:00 a 17:00) durante un mes calendario. & Monitoreo de un mes; disponibilidad mayor o igual al 99 \%. \\
+\textbf{RNF-03} & El sistema deberá denegar en el 100 \% de los casos el acceso a los datos personales de un solicitante desde cuentas no autorizadas, al ejecutar 40 solicitudes de acceso indebido con perfiles de ciudadano y de funcionario sin permiso. & Prueba de 40 accesos indebidos; cero accesos concedidos. \\
+\textbf{RNF-04} & El sistema deberá permitir que al menos 9 de 10 adultos registren una solicitud sin ayuda en un máximo de 8 minutos en su primer uso. & Prueba de usabilidad con 10 adultos; 9 o más completan en 8 min o menos. \\
+\textbf{RNF-05} & El sistema deberá cargar la pantalla de consulta de estado en un máximo de 5 segundos en al menos el 95 \% de las pruebas en un teléfono móvil con una conexión simulada de 2 Mbps. & Medición en 20 cargas con conexión limitada; 19 o más en 5 s o menos. \\
+\textbf{RNF-06} & El sistema deberá generar al menos una copia íntegra de la base de datos de solicitudes cada 24 horas mientras esté en operación. & Revisión de 7 días de registros de copias y una restauración de prueba. \\
+\textbf{RNF-07} & El sistema deberá restablecer su servicio en un máximo de 4 horas tras una caída completa simulada del servidor. & Prueba cronometrada en ambiente de recuperación; 4 h o menos. \\
+\textbf{RNF-08} & El sistema deberá registrar el 100 \% de los cambios de estado de una solicitud con el usuario, el momento, el estado anterior y el estado nuevo, al ejecutar 40 cambios de prueba. & Inspección del registro de 40 cambios; 40 entradas completas. \\
+\end{longtable}
+\endgroup
+
+Los requisitos RF-01 a RF-12 describen servicios del sistema y los RNF-01 a RNF-08 describen características medibles de su funcionamiento. El archivo \texttt{datos/requisitos.csv} conserva los mismos identificadores, la redacción, el criterio de verificación y, para cada requisito, la pregunta que debe confirmarse con el personal del GAD.
