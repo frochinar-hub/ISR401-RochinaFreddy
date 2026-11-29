@@ -1,0 +1,24 @@
+\section{Votación ponderada}
+\label{sec:votacion}
+
+\subsection{Método}
+\label{subsec:votacion-metodo}
+
+La votación ponderada distribuye un presupuesto fijo de puntos entre los requisitos y refleja la importancia que cada participante asigna a cada uno. Cada votante recibe la lista de los veinte requisitos (RF-01 a RF-12 y RNF-01 a RNF-08) con su nombre y su descripción, y reparte exactamente cien puntos enteros no negativos entre ellos. Un requisito puede recibir cero puntos y ningún requisito puede recibir un valor negativo.
+
+Los votantes son personas distintas de las que respondieron el cuestionario Kano, identificadas con códigos propios para proteger su identidad. Cada votante firma el consentimiento informado antes de emitir su asignación. Las asignaciones individuales se conservan en \path{datos/votacion.csv}, con una columna por votante y una fila por requisito.
+
+\subsection{Cálculo del puntaje y del orden}
+\label{subsec:votacion-calculo}
+
+El puntaje total de un requisito es la suma de los puntos que le asignó cada votante. Con $n$ votantes, la suma de todos los puntajes totales es igual a $100\,n$. El rango 1 corresponde al mayor puntaje total. Los requisitos con el mismo puntaje reciben el rango medio de las posiciones que ocupan; por ejemplo, dos requisitos empatados en las posiciones 6 y 7 reciben el rango 6,5.
+
+\subsection{Control de calidad}
+\label{subsec:votacion-control}
+
+Antes de calcular el orden, \path{scripts/calculos.py} comprueba que cada votante haya asignado exactamente cien puntos, que existan al menos tres votantes y que los veinte requisitos tengan una asignación. Los puntajes totales, los rangos y el orden resultante se escriben en \path{datos/calculos.csv}.
+
+\subsection{Alcance de los resultados}
+\label{subsec:votacion-alcance}
+
+El orden obtenido depende exclusivamente de las asignaciones de los votantes que participaron. No es una medición representativa de toda la población que usaría el sistema y se interpreta únicamente como evidencia de las prioridades de ese grupo.
