@@ -1,0 +1,9 @@
+caracteristica_id,requisito_id,caracteristica
+K01,RF-04,Solicitud de trámite en línea
+K02,RF-06,Código de seguimiento
+K03,RF-10,Consulta del estado del trámite
+K04,RF-11,Certificado o permiso en PDF
+K05,RF-03,Catálogo de trámites y requisitos
+K06,RNF-03,Protección de datos personales
+K07,RNF-04,Facilidad de uso
+K08,RNF-05,Funcionamiento con internet lento

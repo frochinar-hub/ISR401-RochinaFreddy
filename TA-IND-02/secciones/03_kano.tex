@@ -1,0 +1,119 @@
+\section{Análisis Kano}
+\label{sec:kano}
+
+El modelo de Kano relaciona el grado de cumplimiento de una característica con la satisfacción de quien la percibe. Permite distinguir cualidades que se dan por supuestas, cualidades proporcionales al desempeño y cualidades que generan una reacción favorable adicional~\cite{pohl2025,wiegers2013,ireb2026}. Se aplica a ocho características derivadas de los veinte requisitos del catálogo (Tabla~\ref{tab:requisitos}).
+
+\subsection{Selección de ocho características}
+\label{subsec:seleccion-kano}
+
+Las ocho características se eligieron entre los requisitos que una persona sin formación técnica puede evaluar desde su experiencia como solicitante de trámites. La correspondencia entre código Kano y requisito se conserva en \path{datos/caracteristicas_kano.csv}. Los criterios fueron la relevancia para el dominio, la posibilidad de formular una pareja de preguntas sobre presencia y ausencia, la comprensión por una persona adulta del dominio y la ausencia de redundancia entre características.
+
+\begin{longtable}{@{}p{0.09\linewidth}p{0.13\linewidth}p{0.27\linewidth}p{0.43\linewidth}@{}}
+\caption{Características Kano seleccionadas y requisito de origen.}\label{tab:kano-caracteristicas}\\
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Característica} & \textbf{Criterio de selección} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Continuación de la Tabla~\ref{tab:kano-caracteristicas}}}\\
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Característica} & \textbf{Criterio de selección} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+K01 & RF-04 & Solicitud de trámite en línea & Formalización de la solicitud; función central del dominio. \\
+K02 & RF-06 & Código de seguimiento & Elemento observable que recibe el ciudadano al solicitar. \\
+K03 & RF-10 & Consulta del estado del trámite & Acceso directo del solicitante a la situación de su trámite. \\
+K04 & RF-11 & Certificado o permiso en PDF & Resultado final del trámite, verificable por el usuario. \\
+K05 & RF-03 & Catálogo de trámites y requisitos & Información previa que evita viajes innecesarios al GAD. \\
+K06 & RNF-03 & Protección de datos personales & Atributo de calidad comprensible sin formación técnica. \\
+K07 & RNF-04 & Facilidad de uso & Atributo de calidad observable en el primer uso. \\
+K08 & RNF-05 & Funcionamiento con internet lento & Atributo de calidad verificable en teléfono móvil. \\
+\end{longtable}
+
+Las características K06, K07 y K08 corresponden a requisitos de calidad. Sus preguntas expresan el beneficio observable y, cuando el requisito tiene un umbral, lo mencionan en lenguaje cotidiano, de modo que una persona sin formación técnica pueda responder.
+
+\subsection{Cuestionario}
+\label{subsec:cuestionario-kano}
+
+El instrumento contiene dieciséis preguntas: una funcional, sobre la reacción ante la presencia de la característica, y una disfuncional, sobre la reacción ante su ausencia. Ambas usan la misma escala y una redacción paralela. El texto definitivo se conserva también en \path{datos/instrumento_kano.csv}.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}p{0.08\linewidth}p{0.10\linewidth}p{0.37\linewidth}p{0.37\linewidth}@{}}
+\caption{Parejas de preguntas funcionales y disfuncionales.}\label{tab:preguntas-kano}\\
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Pregunta funcional} & \textbf{Pregunta disfuncional} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Continuación de la Tabla~\ref{tab:preguntas-kano}}}\\
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Pregunta funcional} & \textbf{Pregunta disfuncional} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+K01 & RF-04 & ¿Cómo se sentiría si pudiera registrar su solicitud de trámite en línea, sin ir al GAD? & ¿Cómo se sentiría si solo pudiera registrar su solicitud acudiendo en persona al GAD? \\
+K02 & RF-06 & ¿Cómo se sentiría si, al registrar su solicitud, recibiera una constancia con un código para darle seguimiento? & ¿Cómo se sentiría si, al registrar su solicitud, no recibiera ninguna constancia ni código? \\
+K03 & RF-10 & ¿Cómo se sentiría si pudiera ver en su celular en qué estado va su trámite usando su código? & ¿Cómo se sentiría si tuviera que ir o llamar al GAD para saber en qué estado va su trámite? \\
+K04 & RF-11 & ¿Cómo se sentiría si, al aprobarse su trámite, pudiera obtener el certificado o permiso en un PDF con código verificable? & ¿Cómo se sentiría si el certificado o permiso solo pudiera entregarse impreso en el GAD? \\
+K05 & RF-03 & ¿Cómo se sentiría si pudiera ver antes de ir qué documentos necesita para cada trámite? & ¿Cómo se sentiría si no pudiera saber los documentos necesarios hasta llegar al GAD? \\
+K06 & RNF-03 & ¿Cómo se sentiría si sus datos personales solo pudieran ser vistos por el personal autorizado del GAD? & ¿Cómo se sentiría si sus datos personales pudieran ser vistos por personas no autorizadas? \\
+K07 & RNF-04 & ¿Cómo se sentiría si pudiera registrar una solicitud por sí mismo, sin ayuda y en 8 minutos o menos, la primera vez? & ¿Cómo se sentiría si necesitara ayuda o más de 8 minutos para registrar una solicitud la primera vez? \\
+K08 & RNF-05 & ¿Cómo se sentiría si la pantalla para consultar su trámite cargara en menos de 5 segundos en su celular con internet lento? & ¿Cómo se sentiría si la pantalla para consultar su trámite tardara más de 5 segundos en cargar con internet lento? \\
+\end{longtable}
+\endgroup
+
+\subsection{Escala de respuesta}
+\label{subsec:escala-kano}
+
+\begin{table}[htbp]
+\centering
+\caption{Opciones comunes de respuesta del cuestionario Kano.}
+\label{tab:escala-kano}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Código & Opción de respuesta \\
+\midrule
+L & Me gusta. \\
+E & Es lo que espero. \\
+N & Me da igual. \\
+T & Lo tolero. \\
+D & No me gusta. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La escala describe reacciones cualitativas y no es de tipo Likert. En \path{datos/kano.csv} se registran los códigos L, E, N, T y D en las columnas \texttt{funcional} y \texttt{disfuncional}.
+
+\subsection{Tabla de evaluación y procedimiento de clasificación}
+\label{subsec:clasificacion-kano}
+
+La Tabla~\ref{tab:matriz-kano} asigna una categoría a cada combinación de respuestas. La fila corresponde a la respuesta funcional y la columna a la disfuncional.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Tabla de evaluación de las respuestas funcional y disfuncional.}
+\label{tab:matriz-kano}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}ccccc@{}}
+\toprule
+Funcional $\downarrow$ / Disfuncional $\rightarrow$ & L & E & N & T & D \\
+\midrule
+L (Me gusta) & Q & A & A & A & O \\
+E (Lo espero) & R & I & I & I & M \\
+N (Me da igual) & R & I & I & I & M \\
+T (Lo tolero) & R & I & I & I & M \\
+D (No me gusta) & R & R & R & R & Q \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Leyenda.} A: de entusiasmo; O: de desempeño; M: básica; I: indiferente; R: inversa; Q: cuestionable.
+
+La clasificación se realiza en dos pasos. Primero, cada pareja de respuestas se convierte en una categoría individual mediante la tabla. Segundo, para cada característica se cuenta la frecuencia de A, O, M, I, R y Q entre los participantes. La categoría Q indica una contradicción entre las dos respuestas o una pregunta mal comprendida; se registra aparte y no interviene en la categoría predominante, que es la de mayor frecuencia entre A, O, M, I y R.
+
+Ante un empate en la frecuencia máxima se aplica un criterio adoptado en este trabajo, que no se atribuye a una norma ni a los autores citados: se comprueba primero que no existan respuestas Q ni fallos de redacción y, si el empate persiste, se conserva la categoría según el orden M, O, A, I, R. Si la categoría inversa resulta predominante, se revisa la formulación de la pareja de preguntas antes de aceptar la clasificación. Los cálculos se reproducen con \path{scripts/kano.py}.
