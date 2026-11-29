@@ -1,0 +1,80 @@
+\section{Priorización con MoSCoW}
+\label{sec:moscow}
+
+\subsection{Método}
+\label{subsec:moscow-metodo}
+
+MoSCoW clasifica cada requisito en una de cuatro categorías que expresan su prioridad dentro de un alcance acordado. Las categorías no miden la importancia de forma numérica. Se utilizan con las definiciones siguientes:
+
+\begin{itemize}
+  \item \textbf{Must:} el sistema no cumple su propósito mínimo sin este requisito.
+  \item \textbf{Should:} requisito importante que puede aplazarse sin impedir el funcionamiento mínimo.
+  \item \textbf{Could:} requisito deseable de menor prioridad relativa.
+  \item \textbf{Won't:} requisito excluido de la primera entrega, que puede reconsiderarse después.
+\end{itemize}
+
+La categoría de cada requisito se decidió según la necesidad que atiende, su aporte al funcionamiento mínimo, sus dependencias con otros requisitos y la consecuencia de no implementarlo. Cada decisión se acompaña de una justificación de una línea.
+
+\subsection{Estimación del esfuerzo}
+\label{subsec:moscow-esfuerzo}
+
+El esfuerzo se expresa en puntos relativos con la escala 1, 2, 3, 5, 8 y 13. Cada requisito se compara con los demás y recibe el valor que refleja su esfuerzo previsto frente al resto. Los valores son estimaciones del analista, no mediciones históricas ni duraciones oficiales, y se usan en la misma unidad para los veinte requisitos.
+
+\subsection{Tabla de priorización}
+\label{subsec:moscow-tabla}
+
+La Tabla~\ref{tab:moscow} presenta la categoría, el esfuerzo y la justificación de cada requisito.
+
+{\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.58\linewidth}@{}}
+\caption{Priorización MoSCoW de los requisitos.}\label{tab:moscow}\\
+\toprule
+\textbf{ID} & \textbf{Categoría} & \textbf{Esfuerzo} & \textbf{Justificación}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Continuación de la Tabla~\ref{tab:moscow}}}\\
+\toprule
+\textbf{ID} & \textbf{Categoría} & \textbf{Esfuerzo} & \textbf{Justificación}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RF-01 & Must & 3 & Sin la identificación del solicitante no puede asociarse ninguna solicitud a una persona\\
+RF-02 & Must & 5 & Sin control de acceso por rol no se protege la revisión ni la resolución de solicitudes\\
+RF-03 & Must & 3 & El ciudadano necesita conocer los trámites y sus documentos antes de solicitarlos\\
+RF-04 & Must & 8 & Es la función central: sin registrar solicitudes no existe trámite que gestionar\\
+RF-05 & Should & 3 & El funcionario puede verificar los documentos de forma manual mientras se implementa\\
+RF-06 & Must & 2 & El código de la constancia es la base del seguimiento y de la consulta de estado\\
+RF-07 & Should & 3 & En un GAD pequeño la asignación puede acordarse fuera del sistema sin impedir su uso mínimo\\
+RF-08 & Must & 5 & Sin registrar la resolución el trámite no puede cerrarse\\
+RF-09 & Should & 3 & Las observaciones pueden comunicarse por otro medio sin detener el flujo básico\\
+RF-10 & Should & 5 & Reduce consultas presenciales, pero el estado puede informarse por otros canales al inicio\\
+RF-11 & Must & 5 & El documento aprobado es el resultado que el ciudadano espera recibir\\
+RF-12 & Could & 3 & Apoya la supervisión de la autoridad, pero no condiciona la atención de trámites\\
+RNF-01 & Should & 3 & Mejora la consulta de estado; el mínimo funciona con tiempos menos estrictos\\
+RNF-02 & Could & 5 & Su cumplimiento depende de la infraestructura y puede abordarse en una etapa posterior\\
+RNF-03 & Must & 5 & Protege los datos personales de los solicitantes frente a accesos no autorizados\\
+RNF-04 & Should & 3 & Facilita la adopción por ciudadanos con poca experiencia digital\\
+RNF-05 & Should & 3 & Contempla el uso desde celular con conexión limitada; su alcance debe confirmarse con P01\\
+RNF-06 & Should & 3 & Reduce el riesgo de perder solicitudes ante un fallo, sin condicionar el uso inicial\\
+RNF-07 & Could & 5 & Acorta la interrupción tras una caída y puede planificarse después\\
+RNF-08 & Should & 3 & Respalda la revisión de cambios de estado, complemento de RF-08 y RF-09\\
+\end{longtable}
+}
+
+\subsection{Verificación del límite de esfuerzo del grupo Must}
+\label{subsec:moscow-limite}
+
+El esfuerzo del grupo Must no debe superar el 60\,\% del esfuerzo total estimado. La comprobación usa las expresiones
+
+\begin{equation}
+E_{\mathrm{total}}=\sum_{i=1}^{20}E_i,\qquad
+E_{\mathrm{Must}}=\sum_{i\in\mathrm{Must}}E_i,\qquad
+P_{\mathrm{Must}}=\frac{E_{\mathrm{Must}}}{E_{\mathrm{total}}}\times 100,
+\label{eq:moscow-limite}
+\end{equation}
+
+donde $E_i$ es el esfuerzo del requisito $i$. El límite se cumple si $P_{\mathrm{Must}}\leq 60\,\%$.
+
+Con los valores de la Tabla~\ref{tab:moscow}, $E_{\mathrm{total}}=78$ puntos y $E_{\mathrm{Must}}=36$ puntos, de modo que $P_{\mathrm{Must}}=36/78\times 100\approx 46,15\,\%$. El límite se cumple. El grupo Must reúne 8 requisitos, el grupo Should 9 requisitos con 29 puntos y el grupo Could 3 requisitos con 13 puntos. Ningún requisito se clasificó como Won't.

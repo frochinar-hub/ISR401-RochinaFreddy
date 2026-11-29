@@ -1,0 +1,21 @@
+id,moscow,justificacion,esfuerzo
+RF-01,Must,Sin la identificación del solicitante no puede asociarse ninguna solicitud a una persona,3
+RF-02,Must,Sin control de acceso por rol no se protege la revisión ni la resolución de solicitudes,5
+RF-03,Must,El ciudadano necesita conocer los trámites y sus documentos antes de solicitarlos,3
+RF-04,Must,Es la función central: sin registrar solicitudes no existe trámite que gestionar,8
+RF-05,Should,El funcionario puede verificar los documentos de forma manual mientras se implementa,3
+RF-06,Must,El código de la constancia es la base del seguimiento y de la consulta de estado,2
+RF-07,Should,En un GAD pequeño la asignación puede acordarse fuera del sistema sin impedir su uso mínimo,3
+RF-08,Must,Sin registrar la resolución el trámite no puede cerrarse,5
+RF-09,Should,Las observaciones pueden comunicarse por otro medio sin detener el flujo básico,3
+RF-10,Should,"Reduce consultas presenciales, pero el estado puede informarse por otros canales al inicio",5
+RF-11,Must,El documento aprobado es el resultado que el ciudadano espera recibir,5
+RF-12,Could,"Apoya la supervisión de la autoridad, pero no condiciona la atención de trámites",3
+RNF-01,Should,Mejora la consulta de estado; el mínimo funciona con tiempos menos estrictos,3
+RNF-02,Could,Su cumplimiento depende de la infraestructura y puede abordarse en una etapa posterior,5
+RNF-03,Must,Protege los datos personales de los solicitantes frente a accesos no autorizados,5
+RNF-04,Should,Facilita la adopción por ciudadanos con poca experiencia digital,3
+RNF-05,Should,Contempla el uso desde celular con conexión limitada; su alcance debe confirmarse con P01,3
+RNF-06,Should,"Reduce el riesgo de perder solicitudes ante un fallo, sin condicionar el uso inicial",3
+RNF-07,Could,Acorta la interrupción tras una caída y puede planificarse después,5
+RNF-08,Should,"Respalda la revisión de cambios de estado, complemento de RF-08 y RF-09",3
