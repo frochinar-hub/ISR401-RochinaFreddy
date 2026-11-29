@@ -1,0 +1,41 @@
+\section{Propuesta de alcance y criterios de exclusión}
+\label{sec:decision}
+
+La propuesta de la primera versión aplica una regla de corte explícita: incorporar los requisitos clasificados como Must en la Tabla~\ref{tab:moscow} y ordenar su atención interna según los puntajes de la votación ponderada. El esfuerzo estimado de este conjunto es de 36 puntos sobre 78 (46,15\,\%), por debajo del máximo de 60\,\%. La propuesta es una recomendación del analista y requiere validación con el personal del GAD antes de considerarse una decisión de alcance.
+
+\subsection{Requisitos propuestos para la primera versión}
+\label{subsec:decision-incluidos}
+
+\begingroup\small
+\begin{longtable}{@{}p{0.12\linewidth}p{0.62\linewidth}r@{}}
+\caption{Requisitos Must propuestos para la primera versión.}\label{tab:propuesta-primera-version}\\
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Esfuerzo}\\
+\midrule\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Continuación de la Tabla~\ref{tab:propuesta-primera-version}}}\\
+\toprule\textbf{ID}&\textbf{Requisito}&\textbf{Esfuerzo}\\\midrule\endhead
+\bottomrule\endlastfoot
+RF-01 & Registro del solicitante & 3\\
+RF-02 & Acceso por rol del personal & 5\\
+RF-03 & Catálogo de trámites & 3\\
+RF-04 & Registro de solicitud & 8\\
+RF-06 & Constancia de recepción & 2\\
+RF-08 & Registro de resolución & 5\\
+RF-11 & Emisión del documento resuelto & 5\\
+RNF-03 & Confidencialidad de datos personales & 5\\
+\end{longtable}
+\endgroup
+
+El orden de la tabla sigue los identificadores y no el orden de implementación. El registro del solicitante (RF-01) y el acceso del personal (RF-02) son condiciones de operación de otros requisitos y deben desarrollarse antes de las funciones que dependen de ellos.
+
+\subsection{Requisitos fuera del alcance propuesto}
+\label{subsec:decision-excluidos}
+
+Los requisitos Should se aplazan porque no son indispensables para el funcionamiento mínimo: RF-05, RF-07, RF-09, RF-10, RNF-01, RNF-04, RNF-05, RNF-06, RNF-08. Suman 29 puntos de esfuerzo. Los requisitos Could quedan fuera por su menor prioridad relativa: RF-12, RNF-02, RNF-07, con 13 puntos de esfuerzo. Estos requisitos continúan en el catálogo con su identificador y su prioridad, de modo que su exclusión de la primera versión no equivale a descartarlos de forma definitiva.
+
+No existe ningún requisito clasificado como Won't, por lo que ninguna exclusión es definitiva en la clasificación actual. Una decisión posterior de incorporar o excluir un requisito deberá justificarse por su identificador, su prioridad, su esfuerzo y la validación con el personal del GAD.
+
+\subsection{Puntos que requieren discusión}
+\label{subsec:decision-discusion}
+
+La consulta de estado (RF-10) es Should y depende de la constancia con código de seguimiento (RF-06), que sí es Must. Con esta regla de corte, la primera versión entregaría el código de seguimiento sin la función que permite consultarlo en línea, de modo que el estado tendría que informarse por otros medios mientras se implementa RF-10. Esta decisión se contrasta con los resultados de la votación y del análisis Kano de la característica correspondiente (K03).
